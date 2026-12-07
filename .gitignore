@@ -1,0 +1,8 @@
+assets/
+.idea/
+.vscode/
+*.pyc
+logs/
+build/
+opt/
+TEMP/

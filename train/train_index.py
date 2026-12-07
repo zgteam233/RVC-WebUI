@@ -5,6 +5,15 @@ import traceback
 import glob
 import json
 
+# The WebUI launches this file as a script, so Python puts train/ on sys.path
+# instead of the repository root. Re-anchor imports on the repository root.
+_SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+_REPO_ROOT = os.path.dirname(_SCRIPT_DIR)
+if sys.path and os.path.abspath(sys.path[0] or os.getcwd()) == _SCRIPT_DIR:
+    sys.path.pop(0)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+
 import faiss
 import numpy as np
 from sklearn.cluster import MiniBatchKMeans
